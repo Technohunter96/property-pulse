@@ -5,8 +5,11 @@ import { fetchProperties } from "@/utils/requests";
 const HomeProperties = async () => {
   const data = await fetchProperties();
 
+  // The API may be unreachable (e.g. during a preview build), then there is simply nothing to show
+  const properties = data?.properties ?? [];
+
   // Sorting it randomly, so with every refresh there will be 3 different properties
-  const recentProperties = data.properties
+  const recentProperties = [...properties]
     .sort(() => Math.random() - Math.random())
     .slice(0, 3);
 
@@ -18,7 +21,7 @@ const HomeProperties = async () => {
             Recent Properties
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {recentProperties === 0 ? (
+            {recentProperties.length === 0 ? (
               <p>No Properties Found</p>
             ) : (
               recentProperties.map((property) => (
