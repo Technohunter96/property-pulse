@@ -1,7 +1,7 @@
 import connectDB from "@/config/database";
 import Property from "@/models/Property";
 import { getSessionUser } from "@/utils/getSessionUser";
-import cloudinary from "@/config/cloudinary";
+import { validateImage, uploadImageToR2 } from "@/config/r2";
 
 // GET /api/properties
 export const GET = async (request) => {
@@ -79,31 +79,17 @@ export const POST = async (request) => {
       owner: userId, // id from session
     };
 
-    // Upload image(s) to Cloudinary
-    const imageUrls = [];
-
-    // turning it into a format that can be processed and uploaded to Cloudinary
+    // Upload image(s) to Cloudflare R2 (type and size are checked first)
     for (const image of images) {
-      const imageBuffer = await image.arrayBuffer();
-      const imagesArray = Array.from(new Uint8Array(imageBuffer));
-      const imageData = Buffer.from(imagesArray);
-
-      // Convert the image data to base 64
-      const imageBase64 = imageData.toString("base64");
-
-      // Make request to upload to Cloudinary
-      const result = await cloudinary.uploader.upload(
-        `data:image/png;base64,${imageBase64}`,
-        {
-          folder: "propertypulse",
-        }
-      );
-
-      imageUrls.push(result.secure_url);
-
-      // Add uploaded images to the propertyData object
-      propertyData.images = imageUrls;
+      const problem = validateImage(image);
+      if (problem) return new Response(problem, { status: 400 });
     }
+
+    const imageUrls = [];
+    for (const image of images) {
+      imageUrls.push(await uploadImageToR2(image));
+    }
+    propertyData.images = imageUrls;
 
     //
     const newProperty = new Property(propertyData);
