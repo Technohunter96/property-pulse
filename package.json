@@ -16,7 +16,7 @@
     "mapbox-gl": "^3.37.1",
     "mongodb": "^8.0.0",
     "mongoose": "^9.13.6",
-    "next": "14.2.35",
+    "next": "16.5.3",
     "next-auth": "^4.24.15",
     "photoswipe": "^5.4.4",
     "react": "^18",
