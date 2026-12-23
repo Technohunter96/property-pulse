@@ -27,3 +27,5 @@ jobs:
         run: npm ci
       - name: Lint
         run: npm run lint
+      - name: Build (no API or database needed, pages render empty)
+        run: npm run build
