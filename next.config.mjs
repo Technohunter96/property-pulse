@@ -18,11 +18,6 @@ const nextConfig = {
         hostname: r2Host,
         pathname: "**",
       },
-      {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
-        pathname: "**",
-      },
     ],
   },
 };

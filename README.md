@@ -52,7 +52,7 @@ Property Pulse uses the following technologies:
 - [NextAuth.js](https://next-auth.js.org/)
 - [React Icons](https://react-icons.github.io/react-icons/)
 - [Photoswipe](https://photoswipe.com/)
-- [Cloudinary](https://cloudinary.com/)
+- [Cloudflare R2](https://www.cloudflare.com/developer-platform/products/r2/)
 - [Mapbox](https://www.mapbox.com/)
 - [React Map GL](https://visgl.github.io/react-map-gl/)
 - [React Geocode](https://www.npmjs.com/package/react-geocode)
@@ -66,7 +66,7 @@ Property Pulse uses the following technologies:
 
 - Node.js version 18 or higher
 - MongoDB Atlas account and a cluster. Sign up and create a cluster at [MongoDB](https://www.mongodb.com/)
-- Cloudinary account. Sign up at [Cloudinary](https://cloudinary.com/)
+- Cloudflare account with an R2 bucket (public access enabled) and an API token with Object Read & Write
 - Google console account. Sign up at [Google Cloud](https://console.cloud.google.com/)
 - Mapbox account. Sign up at [Mapbox](https://www.mapbox.com/)
 
@@ -88,7 +88,7 @@ Rename the `env.example` file to `.env` and fill in the following environment va
   $base64String = [Convert]::ToBase64String($randomBytes)
   $base64String
   ```
-- Get your Cloudinary cloud name, API key, and API secret from your Cloudinary account and add them to `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`.
+- Add your Cloudflare R2 details to `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME` and the bucket's public URL to `R2_PUBLIC_URL`.
 - Get your Mapbox token from your Mapbox account and add it to `NEXT_PUBLIC_MAPBOX_TOKEN`.
 - Get your Google Geocoding API key from your Google console account and add it to `NEXT_PUBLIC_GOOGLE_GEOCODING_API_KEY`.
 
