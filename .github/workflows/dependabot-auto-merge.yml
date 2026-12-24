@@ -1,7 +1,7 @@
 name: Dependabot auto-merge
 
 # Compatible updates (minor/patch, grouped GitHub Actions) merge themselves once the required "check" is green.
-# Any npm dependency that jumps a MAJOR version is left open for a manual decision.
+# Any npm dependency that jumps a MAJOR version is closed with a note: majors are done as planned migrations.
 
 on: pull_request
 
@@ -15,10 +15,10 @@ jobs:
     if: github.actor == 'dependabot[bot]'
     steps:
       - id: metadata
-        uses: dependabot/fetch-metadata@v3
+        uses: dependabot/fetch-metadata@v2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Enable auto-merge unless an npm dependency jumps a major version
+      - name: Enable auto-merge, or close the PR when an npm dependency jumps a major version
         env:
           DEPS: ${{ steps.metadata.outputs.updated-dependencies-json }}
           PR_URL: ${{ github.event.pull_request.html_url }}
@@ -27,5 +27,5 @@ jobs:
           if echo "$DEPS" | jq -e 'map(select(.updateType == "version-update:semver-major" and .packageEcosystem != "github_actions")) | length == 0' > /dev/null; then
             gh pr merge --auto --squash "$PR_URL"
           else
-            echo "Major update: left open for manual review."
+            gh pr close "$PR_URL" --comment "Major version update: not merged automatically. Do it as a planned migration."
           fi
